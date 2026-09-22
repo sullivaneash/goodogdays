@@ -4,6 +4,7 @@ import { useFormContext, useWatch } from "react-hook-form";
 import type { PetProfileFormValues } from "@/lib/intake/schema";
 
 type TextFieldName =
+  | "referredBy"
   | "petName"
   | "age"
   | "timingDetails"

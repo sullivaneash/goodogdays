@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { m } from "framer-motion";
+import { getAttribution } from "@/lib/attribution";
 import { submitToFormspree } from "@/lib/formspree";
 import { trackEvent } from "@/lib/analytics";
 import styles from "./Popup.module.css";
@@ -86,9 +87,7 @@ export function ExitIntentModal({ onDismiss }: ExitIntentModalProps) {
         phone,
         smsConsent: confirmed,
         preferredContactMethod: "text",
-        landingPage: window.location.href,
-        referrer: document.referrer,
-        submittedAt: new Date().toISOString(),
+        ...getAttribution(),
         message: "Visitor asked for a text about service availability before leaving the site.",
       });
       setState("success");

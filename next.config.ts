@@ -15,6 +15,11 @@ const nextConfig: NextConfig = {
         destination: `${siteOrigin}/:path*`,
         permanent: true,
       }] : []),
+      {
+        source: "/flyer",
+        destination: "/?utm_source=local_businesses&utm_medium=print&utm_campaign=business_handouts&utm_content=flyer_qr",
+        permanent: false,
+      },
       ...["/opengraph-image", "/services/opengraph-image"].map((source) => ({
         source,
         destination: assets.websiteShareBanner.src,

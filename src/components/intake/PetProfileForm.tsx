@@ -18,6 +18,7 @@ import { OwnerContactStep } from "@/components/intake/OwnerContactStep";
 import { ServiceNeedStep } from "@/components/intake/PetBasicsStep";
 import { StepProgress } from "@/components/intake/StepProgress";
 import { inquiryServiceOptions, serviceInquiryDefaults } from "@/data/services";
+import { getAttribution } from "@/lib/attribution";
 import { submitToFormspree } from "@/lib/formspree";
 import {
   petProfileDefaults,
@@ -43,20 +44,6 @@ type SubmissionSuccess = Pick<
   PetProfileFormValues,
   "petName" | "ownerName" | "contactMethod"
 >;
-
-function getAttribution() {
-  const query = new URLSearchParams(window.location.search);
-  return {
-    landingPage: window.location.href,
-    referrer: document.referrer,
-    utmSource: query.get("utm_source") ?? "",
-    utmMedium: query.get("utm_medium") ?? "",
-    utmCampaign: query.get("utm_campaign") ?? "",
-    utmContent: query.get("utm_content") ?? "",
-    gclid: query.get("gclid") ?? "",
-    submittedAt: new Date().toISOString(),
-  };
-}
 
 export function PetProfileForm() {
   const searchParams = useSearchParams();
@@ -170,6 +157,7 @@ export function PetProfileForm() {
           phone: values.phone,
           zipCode: values.zipCode,
           preferredContactMethod: values.contactMethod,
+          referredBy: values.referredBy,
           message: `${values.ownerName} asked about ${values.serviceNeed} for ${values.petName}.`,
           ...getAttribution(),
         },

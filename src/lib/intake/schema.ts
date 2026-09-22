@@ -46,6 +46,7 @@ export const petProfileSchema = z.object({
     .string()
     .trim()
     .regex(/^\d{5}(?:-\d{4})?$/, "Enter a valid ZIP code."),
+  referredBy: z.string().trim().max(160, "Keep this to 160 characters or fewer."),
   company: z.string().max(0).optional(),
 });
 
@@ -56,7 +57,7 @@ export type DogPersonality = PetProfileFormValues["personality"][number];
 export const stepFields = [
   ["serviceNeed"],
   ["petName", "age", "size", "personality", "dogContext"],
-  ["timing", "timingDetails", "ownerName", "email", "phone", "contactMethod", "zipCode"],
+  ["timing", "timingDetails", "ownerName", "email", "phone", "contactMethod", "zipCode", "referredBy"],
 ] as const satisfies readonly (readonly (keyof PetProfileFormValues)[])[];
 
 export const petProfileDefaults: PetProfileFormValues = {
@@ -73,5 +74,6 @@ export const petProfileDefaults: PetProfileFormValues = {
   phone: "",
   contactMethod: "text",
   zipCode: "",
+  referredBy: "",
   company: "",
 };

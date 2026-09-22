@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { captureAttribution, analyticsPageLocation } from "@/lib/attribution";
 import Script from "next/script";
 import { trackEvent, flushAnalyticsQueue, serviceNameForId, type AnalyticsEvent } from "@/lib/analytics";
 
@@ -16,9 +17,10 @@ export function Analytics() {
   const gaReady = useRef(false);
 
   useEffect(() => {
+    captureAttribution();
     if (lastPage.current === pathname) return;
     lastPage.current = pathname;
-    trackEvent("page_view", { page_path: pathname, page_location: window.location.origin + pathname, page_title: document.title });
+    trackEvent("page_view", { page_path: pathname, page_location: analyticsPageLocation(), page_title: document.title });
   }, [pathname]);
 
   useEffect(() => {
