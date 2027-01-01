@@ -1,4 +1,5 @@
 import { TextLink } from "@/components/TextLink";
+import { CurrentYear } from "@/components/CurrentYear";
 import Image from "next/image";
 import Link from "next/link";
 import assets from "@/data/assets.json";
@@ -27,7 +28,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="shell footer-bottom">
-        <p>© {new Date().getFullYear()} Good Dog Days</p>
+        <p>© <CurrentYear builtIn={new Date().getFullYear()} /> Good Dog Days</p>
         <nav aria-label="Footer navigation">
           <Link href="/services">Services</Link>
           <Link href="/#care-safety">Care + Safety</Link>
